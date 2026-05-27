@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AutoApply AI Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #111; color: white; }
+        .job { border: 1px solid #444; padding: 10px; margin: 10px; border-radius: 8px; }
+        .applied { color: lightgreen; }
+        .not-applied { color: orange; }
+        button { margin-top: 5px; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<h1>🚀 AutoApply AI Dashboard</h1>
+
+<a href="/">All</a> |
+<a href="/applied">Applied</a> |
+<a href="/unapplied">Unapplied</a>
+
+<form method="GET">
+    <input type="text" name="search" placeholder="Search jobs..." value="{{ search_query }}">
+    
+    <select name="filter">
+        <option value="all" {% if filter_type == "all" %}selected{% endif %}>All</option>
+        <option value="applied" {% if filter_type == "applied" %}selected{% endif %}>Applied</option>
+        <option value="unapplied" {% if filter_type == "unapplied" %}selected{% endif %}>Unapplied</option>
+    </select>
+
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<h2>📊 Stats</h2>
+<p>Total Jobs: {{ total }}</p>
+<p>✅ Applied: {{ applied }}</p>
+<p>❌ Pending: {{ pending }}</p>
+
+<hr>
+
+{% for job in jobs %}
+<div class="job">
+    <h3>{{ job.title }}</h3>
+    <p>{{ job.company }}</p>
+    <p>Score: {{ job.score }}</p>
+
+    {% if job.applied %}
+        <p class="applied">✅ Applied</p>
+    {% else %}
+        <p class="not-applied">❌ Not Applied</p>
+
+        <!-- Apply Button -->
+        <a href="/apply/{{ job.id }}">
+            <button>Apply</button>
+        </a>
+
+        <!-- Generate Cover Letter -->
+        <a href="/generate/{{ job.id }}">
+            <button>Generate Cover Letter</button>
+        </a>
+
+        <!-- Download PDF -->
+        <a href="/download/{{ job.id }}">
+            <button>Download PDF</button>
+        </a>
+
+        <!-- 🤖 NEW: Auto Apply -->
+        <a href="/auto_apply/{{ job.id }}">
+            <button>Auto Apply (Beta)</button>
+        </a>
+    {% endif %}
+</div>
+{% endfor %}
+
+</body>
+</html>
